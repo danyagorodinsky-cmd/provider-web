@@ -1,0 +1,87 @@
+ {% extends 'base.html.twig' %}
+
+{% block title %}Тарифи — NetProvider{% endblock %}
+
+{% block body %}
+    <div class="text-center mb-5">
+        <span class="badge rounded-pill text-bg-dark border border-info-subtle text-info px-3 py-2 mb-3">
+            Оптоволоконний інтернет нового покоління
+        </span>
+        <h1 class="display-5 fw-bold text-white mb-2">Оберіть свій ідеальний тариф</h1>
+        <p class="text-secondary mb-0">Доступно пропозицій: <strong class="text-info">{{ tariffs|length }}</strong></p>
+    </div>
+
+    <form method="get" action="{{ path('app_tariff_index') }}" class="glass-card p-3 p-md-4 mb-5">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-4">
+                <input type="text" name="q" value="{{ currentQuery }}" class="form-control"
+                       placeholder="Пошук за назвою тарифу...">
+            </div>
+            <div class="col-md-3">
+                <select name="category" class="form-select">
+                    <option value="">Усі категорії</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}" {{ currentCategory == category.id ? 'selected' : '' }}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <input type="number" name="max_price" value="{{ currentMaxPrice }}" class="form-control"
+                       placeholder="Макс. ціна (грн/міс)" min="1">
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-cyber w-100">Знайти</button>
+                {% if currentQuery or currentCategory or currentMaxPrice %}
+                    <a href="{{ path('app_tariff_index') }}" class="btn btn-outline-secondary">✕</a>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+
+    {% if tariffs is empty %}
+        <div class="glass-card p-4 text-center text-secondary">
+            Тарифів поки немає або за вашим запитом нічого не знайдено. Додайте їх через <a href="/admin" class="text-info">адмінку</a>.
+        </div>
+    {% else %}
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for tariff in tariffs %}
+                <div class="col">
+                    <div class="glass-card hover-lift h-100 p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge rounded-pill bg-info-subtle text-info border border-info-subtle">
+                                {{ tariff.category.name }}
+                            </span>
+                            {% if tariff.hasTv %}
+                                <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">
+                                    + ТБ
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <h4 class="fw-bold text-white mb-3">{{ tariff.name }}</h4>
+
+                        <div class="mb-3">
+                            <span class="display-6 fw-bold text-white">{{ tariff.price }}</span>
+                            <span class="text-secondary"> грн/міс</span>
+                        </div>
+
+                        <div class="spec-box mb-3 d-flex justify-content-between align-items-center py-2 px-3">
+                            <span class="text-secondary small">Швидкість</span>
+                            <span class="fw-semibold text-info">{{ tariff.speedMbps }} Мбіт/с</span>
+                        </div>
+
+                        <p class="text-secondary small flex-grow-1 mb-4">
+                            {{ tariff.description ? tariff.description|slice(0, 110) ~ (tariff.description|length > 110 ? '...' : '') : 'Стабільне підключення без обмежень трафіку.' }}
+                        </p>
+
+                        <a href="{{ path('app_tariff_show', {id: tariff.id}) }}" class="btn btn-cyber w-100 rounded-pill">
+                            Детальніше →
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

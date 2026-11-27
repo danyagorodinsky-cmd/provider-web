@@ -1,0 +1,54 @@
+ {% extends 'base.html.twig' %}
+
+{% block title %}{{ tariff.name }} — NetProvider{% endblock %}
+
+{% block body %}
+    <a href="{{ path('app_tariff_index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3 mb-4">
+        ← Назад до тарифів
+    </a>
+
+    <div class="glass-card p-4 p-md-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+                <span class="badge rounded-pill bg-info-subtle text-info border border-info-subtle mb-2">
+                    {{ tariff.category.name }}
+                </span>
+                <h1 class="display-6 fw-bold text-white mb-0">{{ tariff.name }}</h1>
+            </div>
+            <div class="text-md-end">
+                <div class="display-6 fw-bold text-info">{{ tariff.price }} грн</div>
+                <div class="text-secondary small">щомісячна абонплата</div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="spec-box h-100">
+                    <div class="text-secondary small mb-1">Швидкість доступу</div>
+                    <div class="fs-5 fw-bold text-white">{{ tariff.speedMbps }} Мбіт/с</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="spec-box h-100">
+                    <div class="text-secondary small mb-1">Інтерактивне ТБ</div>
+                    <div class="fs-5 fw-bold {{ tariff.hasTv ? 'text-success' : 'text-secondary' }}">
+                        {{ tariff.hasTv ? 'Включено у тариф' : 'Не входить' }}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="spec-box h-100">
+                    <div class="text-secondary small mb-1">Категорія</div>
+                    <div class="fs-5 fw-bold text-white">{{ tariff.category.name }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="spec-box">
+            <h5 class="text-white mb-2">Детальний опис</h5>
+            <p class="text-secondary mb-0" style="white-space: pre-line;">
+                {{ tariff.description ?: 'Додатковий опис для цього тарифу відсутній.' }}
+            </p>
+        </div>
+    </div>
+{% endblock %}
